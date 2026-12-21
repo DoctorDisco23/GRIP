@@ -1,0 +1,7 @@
+[
+  {"name":"nominal", "mass":0.15, "mu":0.6, "closure":0.027, "stiffness":18000, "disturbance":0.5},
+  {"name":"slippery", "mass":0.15, "mu":0.06, "closure":0.027, "stiffness":18000, "disturbance":0.5},
+  {"name":"heavy", "mass":0.6, "mu":0.6, "closure":0.027, "stiffness":18000, "disturbance":0.5},
+  {"name":"overclose", "mass":0.15, "mu":0.6, "closure":0.034, "stiffness":18000, "disturbance":0.5},
+  {"name":"underclose", "mass":0.15, "mu":0.6, "closure":0.019, "stiffness":18000, "disturbance":0.5}
+]
