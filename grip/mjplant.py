@@ -18,7 +18,8 @@ def build(s):
     return mj.MjModel.from_xml_string(ET.tostring(root, encoding='unicode'))
 
 
-def run(s, view=False):
+def run(s, view=False, roll=0.0):
+    """Run the original cycle; optional fixed wrist command is in radians."""
     import mujoco as mj
     import contextlib
     model = build(s)
@@ -27,6 +28,8 @@ def run(s, view=False):
     og = model.geom('object_geom').id
     pads = [model.geom(n).id for n in ('left_pad','right_pad')]
     joints = [model.joint(n).qposadr[0] for n in ('left_slide','right_slide','lift')]
+    actuators = [model.actuator(n).id for n in ('left_cmd','right_cmd','lift_cmd')]
+    data.ctrl[model.actuator('roll_cmd').id] = roll
     rows=[]
     if view:
         import mujoco.viewer
@@ -39,7 +42,7 @@ def run(s, view=False):
         for i in range(2751):
             t = i*model.opt.timestep
             q,h = scripted(t,s['closure'])
-            data.ctrl[:] = (q,q,h)
+            data.ctrl[actuators] = (q,q,h)
             data.xfrc_applied[oid,2] = -s['disturbance'] if 2.8 <= t < 3.1 else 0.
             mj.mj_forward(model,data)
             normals=np.zeros(2); tangential=np.zeros(2)
@@ -52,7 +55,7 @@ def run(s, view=False):
                         tangential[k]+=np.linalg.norm(f[1:3])
             a,b,l=data.qpos[joints]
             z=data.xpos[oid,2]
-            rows.append([t,q,h,a,b,l,z,*data.actuator_force[:],*normals,*tangential,z-(.035+l)])
+            rows.append([t,q,h,a,b,l,z,*data.actuator_force[actuators],*normals,*tangential,z-(.035+l)])
             if viewer is not None:
                 if not viewer.is_running():
                     raise RuntimeError('viewer closed before experiment completed')

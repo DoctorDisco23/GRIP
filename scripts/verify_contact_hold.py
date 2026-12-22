@@ -46,9 +46,9 @@ def main():
     # Same open-loop commands as the diagnosis; no object feedback or disturbance.
     for i in range(round(3/dt)):
         t = i*dt
-        data.ctrl[:] = [.034*np.clip((t-.5)/.7, 0, 1)]*2 + [.0952*np.clip(t-1.5, 0, 1)]
+        data.ctrl[:3] = [.034*np.clip((t-.5)/.7, 0, 1)]*2 + [.0952*np.clip(t-1.5, 0, 1)]
         mj.mj_step(model, data)
-    data.ctrl[:] = [.034, .034, .0952]
+    data.ctrl[:3] = [.034, .034, .0952]
     seed_q, seed_v = data.qpos.copy(), data.qvel.copy()
     rows = []
     start = time.perf_counter()
@@ -78,7 +78,7 @@ def main():
     d = mj.MjData(low)
     d.qpos[:] = seed_q
     d.qvel[:] = seed_v
-    d.ctrl[:] = [.034, .034, .0952]
+    d.ctrl[:3] = [.034, .034, .0952]
     initial, mu = measure(low, d)
     rows = []; lost = None
     for i in range(round(2/dt)+1):
@@ -109,7 +109,7 @@ def main():
         for ns in ((0, 10) if repeat % 2 == 0 else (10, 0)):
             model.opt.noslip_iterations = ns
             d = mj.MjData(model); d.qpos[:] = seed_q; d.qvel[:] = seed_v
-            d.ctrl[:] = [.034, .034, .0952]
+            d.ctrl[:3] = [.034, .034, .0952]
             start = time.perf_counter()
             for _ in range(round(10/dt)):
                 mj.mj_step(model, d)

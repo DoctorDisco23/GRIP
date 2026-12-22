@@ -13,7 +13,7 @@ CASES={c['name']:c for c in json.loads((ROOT/'experiments.json').read_text())}
 def test_config():
     r=ET.parse(ROOT/'assets/gripper.xml').getroot()
     assert r.find('.//freejoint') is not None
-    assert len(r.findall('./actuator/position'))==3
+    assert len(r.findall('./actuator/position'))==4
     assert r.find('./option').get('gravity')=='0 0 -9.81'
     assert r.find('.//geom[@name="table"]').get('type')=='plane'
 

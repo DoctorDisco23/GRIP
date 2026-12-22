@@ -10,14 +10,20 @@
     <geom name="table" type="plane" size="0.5 0.5 0.05" rgba="0.3 0.35 0.4 1"/>
     <body name="stage" pos="0 0 0.035">
       <joint name="lift" type="slide" axis="0 0 1" range="0 0.16" limited="true" damping="5"/>
-      <geom type="box" pos="0 0 0.065" size="0.065 0.025 0.008" mass="0.6" contype="0" conaffinity="0" rgba="0.2 0.6 0.8 1"/>
-      <body name="left" pos="-0.047 0 0">
-        <joint name="left_slide" type="slide" axis="1 0 0" range="0 0.034" limited="true"/>
-        <geom name="left_pad" type="box" size="0.007 0.025 0.028" mass="0.04" rgba="0.8 0.8 0.8 1"/>
-      </body>
-      <body name="right" pos="0.047 0 0">
-        <joint name="right_slide" type="slide" axis="-1 0 0" range="0 0.034" limited="true"/>
-        <geom name="right_pad" type="box" size="0.007 0.025 0.028" mass="0.04" rgba="0.8 0.8 0.8 1"/>
+      <!-- Split the original 0.6 kg bridge/carriage mass; retain total lift load. -->
+      <inertial pos="0 0 0.065" mass="0.1" diaginertia="0.0000229666667 0.000142966667 0.000161666667"/>
+      <body name="wrist" pos="0 0 0.065">
+        <!-- Local +z is the longitudinal/approach axis; radians, right-hand rule. -->
+        <joint name="roll" type="hinge" axis="0 0 1" range="-3.141592653589793 3.141592653589793" limited="true" damping="0.002" armature="0.00001"/>
+        <geom name="bridge" type="box" size="0.065 0.025 0.008" mass="0.5" contype="0" conaffinity="0" rgba="0.2 0.6 0.8 1"/>
+        <body name="left" pos="-0.047 0 -0.065">
+          <joint name="left_slide" type="slide" axis="1 0 0" range="0 0.034" limited="true"/>
+          <geom name="left_pad" type="box" size="0.007 0.025 0.028" mass="0.04" rgba="0.8 0.8 0.8 1"/>
+        </body>
+        <body name="right" pos="0.047 0 -0.065">
+          <joint name="right_slide" type="slide" axis="-1 0 0" range="0 0.034" limited="true"/>
+          <geom name="right_pad" type="box" size="0.007 0.025 0.028" mass="0.04" rgba="0.8 0.8 0.8 1"/>
+        </body>
       </body>
     </body>
     <body name="object" pos="0 0 0.025">
@@ -29,5 +35,6 @@
     <position name="left_cmd" joint="left_slide" kp="1000" kv="12" ctrlrange="0 0.034" ctrllimited="true" forcerange="-30 30" forcelimited="true"/>
     <position name="right_cmd" joint="right_slide" kp="1000" kv="12" ctrlrange="0 0.034" ctrllimited="true" forcerange="-30 30" forcelimited="true"/>
     <position name="lift_cmd" joint="lift" kp="1500" kv="60" ctrlrange="0 0.16" ctrllimited="true" forcerange="-100 100" forcelimited="true"/>
+    <position name="roll_cmd" joint="roll" kp="0.5" kv="0.04" ctrlrange="-3.141592653589793 3.141592653589793" ctrllimited="true" forcerange="-0.01 0.01" forcelimited="true"/>
   </actuator>
 </mujoco>
