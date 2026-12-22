@@ -1,6 +1,6 @@
 <mujoco model="GRIP parallel gripper">
   <compiler angle="radian"/>
-  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" iterations="80"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" iterations="80" noslip_iterations="10"/>
   <default>
     <joint damping="2" armature="0.002"/>
     <geom condim="3" friction="0.6 0.005 0.0001" solref="0.008 1" solimp="0.9 0.95 0.001"/>
