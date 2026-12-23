@@ -2,3 +2,39 @@
 __pycache__/
 .pytest_cache/
 *.pyc
+
+# Local environments, tools and publication workspace
+venv/
+env/
+.publication/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*.log
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+*.local
+
+# Acquire inference models externally; keep the MuJoCo XML in assets/
+*.task
+*.tflite
+*.onnx
+*.pt
+*.pth
+models/
+
+# Future ad-hoc recordings; existing root trial CSVs are retained evidence
+recordings/
