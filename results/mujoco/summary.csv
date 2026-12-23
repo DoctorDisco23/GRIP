@@ -1,0 +1,2 @@
+scenario,success,min_hold_height_m,slip_proxy_m,dropped_events,peak_normal_N,excessive_exposure_Ns,closure_rmse_m,lift_rmse_m,released,runtime_s
+nominal,True,0.1476609172908466,0.002351605431800085,0,7.248853736303143,0.0,0.005526720576916076,0.005195906468293657,True,6.107969400000002
